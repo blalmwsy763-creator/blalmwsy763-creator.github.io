@@ -92,7 +92,7 @@ h1 span{background-size:200% 100%;animation:shine 4s linear infinite alternate}
 <div class="wrap">
 <nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#console">Ask my data</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 <header class="hero" id="home">
-<div><div class="me"><img src="img/photo.jpg" alt="Bilal Mousa"><div><strong>Data Analyst</strong><br><span class="mute">Egypt · DEPI trainee</span></div></div>
+<div><div class="me"><img src="photo.jpg" alt="Bilal Mousa"><div><strong>Data Analyst</strong><br><span class="mute">Egypt · DEPI trainee</span></div></div>
 <h1>Bilal <span>Mousa</span></h1>
 <div id="type">Data Analyst</div>
 <p>I turn raw data into business insights with Power BI, Excel and SQL.</p>
@@ -179,7 +179,7 @@ v:{"Quarterly revenue (approx.)":[[89,90,93,92,90,90,92,93,91,90,91,92].map((v,i
 projects.forEach(p=>{const c=el('article','','box project');c.dataset.tool=p.tool;c.innerHTML=`<span class="between">${p.tool}</span><h3>${p.t}</h3><p class="mute">${p.d}</p>`;
 const tabs=el('div','','row'),view=el('div');const names=["Screenshot",...Object.keys(p.v)];
 names.forEach((n,i)=>{const b=el('button',n);b.onclick=()=>{[...tabs.children].forEach(o=>o.classList.toggle('on',o===b));view.innerHTML='';
-if(n==="Screenshot"){p.s.forEach(s=>{const m=el('img','','shot');m.src=`img/${s}.jpg`;m.alt=p.t;m.onclick=()=>{$('#zoom img').src=m.src;$('#zoom').showModal()};view.append(m)});return}
+if(n==="Screenshot"){p.s.forEach(s=>{const m=el('img','','shot');m.src=`${s}.jpg`;m.alt=p.t;m.onclick=()=>{$('#zoom img').src=m.src;$('#zoom').showModal()};view.append(m)});return}
 const[data,f]=p.v[n],max=Math.max(...data.map(d=>d[1]));if(n==="Channel share")return donut(view,data);if(n.startsWith("Quarterly"))return line(view,data);data.forEach(([k,v])=>{const r=el('div',`<span>${k}</span><span class="track"><span class="fill" style="width:${calm?v/max*100:0}%"></span></span><em>${f(v)}</em>`,'bar');view.append(r);const q=r.querySelector('.fill');q.offsetWidth;q.style.width=v/max*100+'%'})};tabs.append(b)});
 c.append(tabs,view);$('#list').append(c);tabs.firstChild.click()});
 ["All","Power BI","Excel"].forEach((n,i)=>{const b=el('button',n,i?'':'on');b.onclick=()=>{all('#filter button').forEach(o=>o.classList.toggle('on',o===b));all('.project').forEach(c=>c.hidden=n!=="All"&&c.dataset.tool!==n)};$('#filter').append(b)});
