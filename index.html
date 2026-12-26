@@ -101,7 +101,7 @@ h1 span{background-size:200% 100%;animation:shine 4s linear infinite alternate}
 <div class="row chips" id="shapes"></div></div>
 </header>
 <div class="kpis">
-<div class="box"><b data-n="3">3</b><span class="mute">dashboard projects</span></div>
+<div class="box"><b data-n="5">5</b><span class="mute">dashboard projects</span></div>
 <div class="box"><b data-n="499999">499,999</b><span class="mute">transactions analyzed in one project</span></div>
 <div class="box"><b data-n="6">6</b><span class="mute">tools in my stack</span></div>
 </div>
@@ -152,7 +152,7 @@ if(!calm)all('[data-n]').forEach(b=>{const n=+b.dataset.n,s=performance.now();(f
 /* console */
 const Q={"Who are you?":["SELECT name, role, country FROM me;",["name","role","country"],[["Bilal Mousa","Data Analyst","Egypt"]]],
 "Your tools?":["SELECT tool, used_for FROM skills;",["tool","used_for"],[["Power BI","Dashboards, DAX"],["Excel","Pivot tables, reports"],["SQL","Querying, aggregation"],["Python","Data processing"]]],
-"Your projects?":["SELECT title, tool FROM projects;",["title","tool"],[["Sales Performance","Power BI"],["Revenue and Profitability","Power BI"],["500K Transactions","Excel"]]],
+"Your projects?":["SELECT title, tool FROM projects;",["title","tool"],[["E-Commerce Performance","Power BI"],["Q1 2019 Sales","Power BI"],["Sales Performance","Power BI"],["Revenue and Profitability","Power BI"],["500K Transactions","Excel"]]],
 "Your goal?":["SELECT stage, goal FROM roadmap;",["stage","goal"],[["Next","Data Analyst experience"],["Future","Advanced analytics and BI"],["Long term","My own data company"]]]};
 Object.keys(Q).forEach((k,i)=>{const b=el('button',k);b.onclick=()=>{all('#qs button').forEach(o=>o.classList.toggle('on',o===b));const[s,h,r]=Q[k];$('#sql').textContent=s;$('#res').innerHTML='<tr>'+h.map(c=>`<th>${c}</th>`).join('')+'</tr>'+r.map(l=>'<tr>'+l.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')};$('#qs').append(b);if(!i)b.click()});
 /* charts */
@@ -170,12 +170,16 @@ view.append(g,out,el('div','<span>2014</span><span>Axis starts at 86M</span><spa
 const M=v=>'$'+(v/1e6).toFixed(2)+'M',N=v=>v.toLocaleString('en-US'),P=v=>v+'%';
 const sup=["Diego Araujo","Diogo Carvalho","Sofia Ribeiro","Emily Rocha","Fernando Silva"],sp=["Two Brothers Mill","Saint Rose Food","Kappa Drinks","King Coffee","Sweets Wholesale"],z=(a,b)=>a.map((n,i)=>[n,b[i]]);
 const projects=[
+{t:"E-Commerce Performance Analysis",tool:"Power BI",d:"A three page report on revenue, products, customers, marketing and user behavior: $8.37M revenue, 92,678 transactions, $90.36 average transaction.",s:["ecom1","ecom2","ecom3"],
+v:{"Revenue by category":[[["Electronics",3.45e6],["Home",2e6],["Fashion",1.3e6],["Sports",.97e6],["Beauty",.37e6],["Grocery",.29e6]],M],"Revenue by country":[[["US",2.95e6],["IN",1.68e6],["UK",.84e6],["BR",.84e6],["CA",.82e6],["DE",.65e6],["AU",.59e6]],M]}},
 {t:"Sales Performance Dashboard",tool:"Power BI",d:"Revenue, orders, targets and achievement by product, channel and salesperson.",s:["sales","ranking"],
 v:{"Revenue by supervisor":[z(sup,[6315114,6098516,3113650,1560528,821425]),M],"Orders by supervisor":[z(sup,[15471,18267,12025,4368,2429]),N],"Channel share":[[["Retail",48.56],["Distributor",34.05],["Online",17.39]],P]}},
 {t:"Revenue and Profitability Analysis",tool:"Power BI",d:"Revenue and gross margin across teams, categories and suppliers, with monthly trends.",s:["margin"],
 v:{"Revenue":[z(sp,[5124316,2344964,878548,857316,476384]),M],"Gross margin":[z(sp,[1907750,1023608,495336,365097,227055]),M],"Margin %":[z(sp,[37,44,56,43,48]),P]}},
 {t:"Large-Scale Sales Transaction Analysis",tool:"Excel",d:"499,999 transactions from 2014 to 2016: 50 sales reps, 14 products, 7 regions, about 1.09B net sales.",s:["excel"],
-v:{"Quarterly revenue (approx.)":[[89,90,93,92,90,90,92,93,91,90,91,92].map((v,i)=>[`Q${i%4+1} ${2014+(i>>2)}`,v]),v=>v+'M']}}];
+v:{"Quarterly revenue (approx.)":[[89,90,93,92,90,90,92,93,91,90,91,92].map((v,i)=>[`Q${i%4+1} ${2014+(i>>2)}`,v]),v=>v+'M']}},
+{t:"Q1 2019 Sales Report",tool:"Power BI",d:"Sales, gross income and cost across branches, cities, product lines and gender: 322.97K total sales and 15.38K gross income.",s:["q1"],
+v:{"Sales by product line":[[["Food and beverages",56.14],["Sports and travel",55.12],["Electronic accessories",54.34],["Fashion accessories",54.31],["Home and lifestyle",53.86],["Health and beauty",49.19]],v=>v+'K']}}];
 projects.forEach(p=>{const c=el('article','','box project');c.dataset.tool=p.tool;c.innerHTML=`<span class="between">${p.tool}</span><h3>${p.t}</h3><p class="mute">${p.d}</p>`;
 const tabs=el('div','','row'),view=el('div');const names=["Screenshot",...Object.keys(p.v)];
 names.forEach((n,i)=>{const b=el('button',n);b.onclick=()=>{[...tabs.children].forEach(o=>o.classList.toggle('on',o===b));view.innerHTML='';
