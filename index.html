@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Bilal Mousa Portfolio</title>
+<meta name="claude:search" content="Interactive portfolio website for Bilal Mousa, a data analyst. A particle chart turns raw data into insight, a mini query console answers questions, and project cards have clickable charts and dashboard screenshots. Dark analytics style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* layout: hero with morphing data canvas, KPI strip, console, tabbed projects, pipeline */
+:root{color-scheme:dark;--bg:#090d1f;--card:#121833;--card2:#19214a;--fg:#eef1ff;--mute:#9aa4cc;--line:#283163;--a:#7c6cff;--b:#2fd4e8;--c:#ffb454;
+--head:'Sora',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+*{box-sizing:border-box}
+.wrap{max-width:1060px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+nav a{color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;font-size:14px;font-weight:700}
+nav a.on{background:var(--card2);color:var(--fg)}
+a{color:var(--b)}
+button{font:600 14px var(--body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--b)}
+button.on{background:var(--a);border-color:var(--a)}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+h1{font:800 clamp(2.5rem,9vw,4.6rem)/1.05 var(--head);margin:0 0 12px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 clamp(1.5rem,5vw,2.1rem) var(--head);margin:0 0 20px}
+h3{font:700 1.2rem var(--head);margin:0 0 6px}
+section{padding-top:72px;scroll-margin-top:40px}
+p{margin:0 0 12px;max-width:60ch}
+.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px;align-items:center;padding-top:40px}
+.hero>*{min-width:0}
+.me{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.me img{width:64px;height:64px;border-radius:50%;border:2px solid var(--b)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+canvas{display:block;width:100%;height:280px}
+input[type=range]{width:100%;accent-color:var(--b)}
+.between{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:40px}
+.kpis .box{padding:12px;font-size:13px}.kpis b{display:block;font:800 clamp(1.2rem,5.5vw,2rem) var(--head);color:var(--c);font-variant-numeric:tabular-nums}
+pre{font:13px/1.7 var(--mono);background:#060a18;border-radius:10px;padding:14px;margin:14px 0;white-space:pre-wrap;color:var(--b)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--mono);color:var(--mute)}
+.project{margin-bottom:20px}
+.project .row{margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.track{background:#0b1028;border-radius:6px;height:18px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar em{font:600 12px var(--mono);font-style:normal}
+.shot{width:100%;height:auto;border-radius:10px;cursor:zoom-in;margin-bottom:10px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.skill{transition:.25s;cursor:pointer;text-align:left;border-radius:18px;padding:18px;font-weight:400}
+.skill:hover,.skill.on{transform:translateY(-4px)}
+.skill.on{background:var(--card2)}
+.skill strong{display:block;font:700 1.1rem var(--head)}
+.skill small{display:block;color:var(--mute);font-size:13px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:90vh}
+dialog img{display:block;max-width:96vw;max-height:88vh;cursor:zoom-out}
+dialog::backdrop{background:#000d}
+.wrap{position:relative;z-index:1}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;z-index:20;background:linear-gradient(90deg,var(--b),var(--a),var(--c))}
+.hero canvas{touch-action:pan-y}
+.box{background:linear-gradient(160deg,#151c3fee,#0f1430ee);box-shadow:0 20px 50px #0006}
+.project{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .15s}
+.project::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),#7c6cff30,transparent 60%)}
+.hero{min-height:0}
+h1 span{background-size:200% 100%;animation:shine 4s linear infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+#type{font:600 15px var(--mono);color:var(--c);min-height:1.7em}
+#type::after{content:"▌";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.chips{justify-content:center;margin-top:10px}.chips button{padding:5px 12px;font-size:13px}
+.donut{display:block;width:100%;max-width:280px;margin:8px auto}
+.donut circle{cursor:pointer;transition:stroke-width .25s}
+.line{display:block;width:100%;height:auto;touch-action:pan-y}
+.read{text-align:center;font:600 14px var(--mono);min-height:1.7em;color:var(--c)}
+@media (prefers-reduced-motion:reduce){h1 span,#type::after{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><div id="prog"></div>
+<div class="wrap">
+<nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#console">Ask my data</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<header class="hero" id="home">
+<div><div class="me"><img src="img/photo.jpg" alt="Bilal Mousa"><div><strong>Data Analyst</strong><br><span class="mute">Egypt · DEPI trainee</span></div></div>
+<h1>Bilal <span>Mousa</span></h1>
+<div id="type">Data Analyst</div>
+<p>I turn raw data into business insights with Power BI, Excel and SQL.</p>
+<div class="row"><button class="on" data-go="projects">See my projects</button><button data-go="contact">Hire me</button></div></div>
+<div class="box"><canvas id="viz" aria-label="Animated dots forming a name and charts"></canvas>
+<div class="row chips" id="shapes"></div></div>
+</header>
+<div class="kpis">
+<div class="box"><b data-n="3">3</b><span class="mute">dashboard projects</span></div>
+<div class="box"><b data-n="499999">499,999</b><span class="mute">transactions analyzed in one project</span></div>
+<div class="box"><b data-n="6">6</b><span class="mute">tools in my stack</span></div>
+</div>
+<section id="projects"><h2>Projects</h2><p class="mute">Tap a screenshot to zoom, or pick a button to explore its figures as a live chart.</p>
+<div class="row" id="filter" style="margin-bottom:16px"></div><div id="list"></div></section>
+<section id="console"><h2>Ask my data</h2><div class="box"><div class="row" id="qs"></div><pre id="sql"></pre><div class="scroll"><table id="res"></table></div></div></section>
+<section id="skills"><h2>Skills</h2><p class="mute">Tap a tool to highlight it.</p><div class="grid" id="sk"></div></section>
+<section id="process"><h2>How I work</h2><div class="steps" id="steps"></div><div class="box"><h3 id="st"></h3><p id="sd" class="mute"></p></div></section>
+<section id="contact"><h2>Let's work together</h2><div class="box"><p>Open to Data Analyst roles and freelance work: Excel analysis, Power BI dashboards, data preparation and business reporting.</p>
+<p><strong id="mail">blalmwsy763@gmail.com</strong></p>
+<div class="row"><button id="copy">Copy email</button></div>
+<p style="margin-top:14px"><a href="https://www.linkedin.com/in/bilal-mousa-9a8502380" target="_blank">linkedin.com/in/bilal-mousa-9a8502380</a></p>
+<p><a href="https://github.com/blalmwsy763-creator" target="_blank">github.com/blalmwsy763-creator</a></p></div></section>
+</div>
+<dialog id="zoom"><img alt="Dashboard screenshot"></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],el=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h||'';if(c)e.className=c;return e};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+all('[data-go]').forEach(b=>b.onclick=()=>$('#'+b.dataset.go).scrollIntoView());
+/* hero: particles morph between shapes */
+const cv=$('#viz'),x=cv.getContext('2d'),NP=650,HH=280;
+let W=0,mx=-99,my=-99,cur=0,shapes=[],timer;
+const pts=Array.from({length:NP},(_,i)=>({x:Math.random()*360,y:Math.random()*HH,p:Math.random()*6,i}));
+function sample(drawFn){const o=document.createElement('canvas');o.width=W;o.height=HH;const g=o.getContext('2d');g.fillStyle=g.strokeStyle='#fff';drawFn(g);const d=g.getImageData(0,0,W,HH).data,out=[];for(let y=0;y<HH;y+=4)for(let X=0;X<W;X+=4)if(d[(y*W+X)*4+3]>128)out.push([X,y]);out.sort(()=>Math.random()-.5);return Array.from({length:NP},(_,i)=>out[i%out.length])}
+function make(){const c=W/2;const word=t=>g=>{g.font=`800 ${Math.min(W/(t.length*.72),130)}px Sora, system-ui, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,c,140)};
+shapes=[["BILAL",sample(word('BILAL'))],
+["Bars",sample(g=>[.3,.45,.4,.6,.55,.75,.95].forEach((h,i)=>g.fillRect(i*W/7+W/35,265-h*245,W/11,h*245)))],
+["Donut",sample(g=>{g.lineWidth=42;[[0,.47],[.5,.83],[.86,.98]].forEach(([a,b])=>{g.beginPath();g.arc(c,140,100,a*6.283,b*6.283);g.stroke()})})],
+["Trend",sample(g=>{g.lineWidth=14;g.lineJoin='round';g.beginPath();[230,190,205,140,160,90,105,30].forEach((y,i)=>g.lineTo(12+i*(W-24)/7,y));g.stroke()})],
+["Raw data",Array.from({length:NP},()=>[Math.random()*W,Math.random()*HH])]]}
+function show(i){cur=i;all('#shapes button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+function auto(){clearInterval(timer);if(!calm)timer=setInterval(()=>show((cur+1)%4),3200)}
+function build(){const d=devicePixelRatio||1;W=Math.round(cv.clientWidth);cv.width=W*d;cv.height=HH*d;x.setTransform(d,0,0,d,0,0);make();if(calm)pts.forEach((p,i)=>[p.x,p.y]=shapes[cur][1][i])}
+function draw(t){x.clearRect(0,0,W,HH);const T=shapes[cur][1];for(const p of pts){const[tx,ty]=T[p.i];const w=calm?0:1.2;p.x+=(tx+Math.sin(t/500+p.p)*w-p.x)*(calm?1:.045+p.p*.008);p.y+=(ty+Math.cos(t/600+p.p)*w-p.y)*(calm?1:.045+p.p*.008);
+const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<60&&d>0){p.x+=dx/d*(60-d)*.25;p.y+=dy/d*(60-d)*.25}
+x.fillStyle=`hsl(${190+p.x/W*75} 95% 66%)`;if(p.i%13==0)x.fillStyle='#ffb454';x.fillRect(p.x-1.6,p.y-1.6,3.2,3.2)}requestAnimationFrame(draw)}
+build();["BILAL","Bars","Donut","Trend","Raw data"].forEach((n,i)=>{const b=el('button',n);b.onclick=()=>{show(i);auto()};$('#shapes').append(b)});show(0);auto();requestAnimationFrame(draw);
+document.fonts&&document.fonts.ready.then(make);
+new ResizeObserver(()=>{if(Math.round(cv.clientWidth)!==W)build()}).observe(cv);
+cv.onpointermove=cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};cv.onpointerleave=cv.onpointerup=cv.onpointercancel=()=>mx=my=-99;
+/* background network */
+const bg=$('#bg'),bx=bg.getContext('2d'),net=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0006,vy:(Math.random()-.5)*.0006}));
+(function loop(){const w=bg.width=innerWidth,h=bg.height=innerHeight;net.forEach((n,i)=>{if(!calm){n.x=(n.x+n.vx+1)%1;n.y=(n.y+n.vy+1)%1}bx.fillStyle='#7c6cff77';bx.fillRect(n.x*w,n.y*h,2,2);for(let j=i+1;j<net.length;j++){const m=net[j],d=Math.hypot((n.x-m.x)*w,(n.y-m.y)*h);if(d<130){bx.strokeStyle=`rgba(47,212,232,${(1-d/130)*.22})`;bx.beginPath();bx.moveTo(n.x*w,n.y*h);bx.lineTo(m.x*w,m.y*h);bx.stroke()}}});if(!calm)requestAnimationFrame(loop)})();
+/* typing roles */
+if(!calm){const R=["Data Analyst","Power BI dashboards","Excel · SQL · Python","Turning data into decisions"];let i=0,n=R[0].length,dir=-1;(function k(){const t=R[i];n+=dir;$('#type').textContent=t.slice(0,n);let wait=dir>0?70:35;if(n>=t.length){dir=-1;wait=1600}else if(n<=0){dir=1;i=(i+1)%R.length}setTimeout(k,wait)})()}
+/* counters */
+if(!calm)all('[data-n]').forEach(b=>{const n=+b.dataset.n,s=performance.now();(function f(t){const k=Math.max(0,Math.min((t-s)/1400,1));b.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)})(s)});
+/* console */
+const Q={"Who are you?":["SELECT name, role, country FROM me;",["name","role","country"],[["Bilal Mousa","Data Analyst","Egypt"]]],
+"Your tools?":["SELECT tool, used_for FROM skills;",["tool","used_for"],[["Power BI","Dashboards, DAX"],["Excel","Pivot tables, reports"],["SQL","Querying, aggregation"],["Python","Data processing"]]],
+"Your projects?":["SELECT title, tool FROM projects;",["title","tool"],[["Sales Performance","Power BI"],["Revenue and Profitability","Power BI"],["500K Transactions","Excel"]]],
+"Your goal?":["SELECT stage, goal FROM roadmap;",["stage","goal"],[["Next","Data Analyst experience"],["Future","Advanced analytics and BI"],["Long term","My own data company"]]]};
+Object.keys(Q).forEach((k,i)=>{const b=el('button',k);b.onclick=()=>{all('#qs button').forEach(o=>o.classList.toggle('on',o===b));const[s,h,r]=Q[k];$('#sql').textContent=s;$('#res').innerHTML='<tr>'+h.map(c=>`<th>${c}</th>`).join('')+'</tr>'+r.map(l=>'<tr>'+l.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')};$('#qs').append(b);if(!i)b.click()});
+/* charts */
+const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function donut(view,data){const col=['#7c6cff','#2fd4e8','#ffb454'],g=sv('svg',{viewBox:'0 0 200 200',class:'donut'}),out=el('div','','read');let off=0;const C=2*Math.PI*70;
+data.forEach(([k,v],i)=>{const c=sv('circle',{cx:100,cy:100,r:70,fill:'none',stroke:col[i],'stroke-width':30,'stroke-dasharray':`${v/100*C-2} ${C}`,'stroke-dashoffset':-off/100*C,transform:'rotate(-90 100 100)'});off+=v;
+c.onclick=c.onpointerenter=()=>{[...g.children].forEach(o=>o.setAttribute('stroke-width',o===c?42:30));out.textContent=`${k}: ${v}%`};g.append(c);if(!calm)c.animate([{strokeDasharray:`0 ${C}`},{strokeDasharray:`${v/100*C-2} ${C}`}],{duration:900,easing:'ease-out'})});
+out.textContent=data.map(d=>`${d[0]} ${d[1]}%`).join(' · ');view.append(g,out)}
+function line(view,data){const g=sv('svg',{viewBox:'0 0 400 180',class:'line'}),out=el('div','Touch the chart to read a quarter','read'),X=i=>10+i*380/11,Y=v=>160-(v-86)*18;
+const d=data.map(([,v],i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('');g.append(sv('path',{d:d+`L390 170L10 170Z`,fill:'#2fd4e822'}));const path=sv('path',{d,fill:'none',stroke:'#2fd4e8','stroke-width':3});g.append(path);
+const dot=sv('circle',{r:6,fill:'#ffb454',cx:X(11),cy:Y(data[11][1])});g.append(dot);
+g.onpointermove=g.onpointerdown=e=>{const r=g.getBoundingClientRect(),i=Math.max(0,Math.min(11,Math.round(((e.clientX-r.left)/r.width*400-10)/(380/11))));dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(data[i][1]));out.textContent=`${data[i][0]}: about ${data[i][1]}M`};
+view.append(g,out,el('div','<span>2014</span><span>Axis starts at 86M</span><span>2016</span>','between'));if(!calm){const L=path.getTotalLength();path.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:1200})}}
+/* projects */
+const M=v=>'$'+(v/1e6).toFixed(2)+'M',N=v=>v.toLocaleString('en-US'),P=v=>v+'%';
+const sup=["Diego Araujo","Diogo Carvalho","Sofia Ribeiro","Emily Rocha","Fernando Silva"],sp=["Two Brothers Mill","Saint Rose Food","Kappa Drinks","King Coffee","Sweets Wholesale"],z=(a,b)=>a.map((n,i)=>[n,b[i]]);
+const projects=[
+{t:"Sales Performance Dashboard",tool:"Power BI",d:"Revenue, orders, targets and achievement by product, channel and salesperson.",s:["sales","ranking"],
+v:{"Revenue by supervisor":[z(sup,[6315114,6098516,3113650,1560528,821425]),M],"Orders by supervisor":[z(sup,[15471,18267,12025,4368,2429]),N],"Channel share":[[["Retail",48.56],["Distributor",34.05],["Online",17.39]],P]}},
+{t:"Revenue and Profitability Analysis",tool:"Power BI",d:"Revenue and gross margin across teams, categories and suppliers, with monthly trends.",s:["margin"],
+v:{"Revenue":[z(sp,[5124316,2344964,878548,857316,476384]),M],"Gross margin":[z(sp,[1907750,1023608,495336,365097,227055]),M],"Margin %":[z(sp,[37,44,56,43,48]),P]}},
+{t:"Large-Scale Sales Transaction Analysis",tool:"Excel",d:"499,999 transactions from 2014 to 2016: 50 sales reps, 14 products, 7 regions, about 1.09B net sales.",s:["excel"],
+v:{"Quarterly revenue (approx.)":[[89,90,93,92,90,90,92,93,91,90,91,92].map((v,i)=>[`Q${i%4+1} ${2014+(i>>2)}`,v]),v=>v+'M']}}];
+projects.forEach(p=>{const c=el('article','','box project');c.dataset.tool=p.tool;c.innerHTML=`<span class="between">${p.tool}</span><h3>${p.t}</h3><p class="mute">${p.d}</p>`;
+const tabs=el('div','','row'),view=el('div');const names=["Screenshot",...Object.keys(p.v)];
+names.forEach((n,i)=>{const b=el('button',n);b.onclick=()=>{[...tabs.children].forEach(o=>o.classList.toggle('on',o===b));view.innerHTML='';
+if(n==="Screenshot"){p.s.forEach(s=>{const m=el('img','','shot');m.src=`img/${s}.jpg`;m.alt=p.t;m.onclick=()=>{$('#zoom img').src=m.src;$('#zoom').showModal()};view.append(m)});return}
+const[data,f]=p.v[n],max=Math.max(...data.map(d=>d[1]));if(n==="Channel share")return donut(view,data);if(n.startsWith("Quarterly"))return line(view,data);data.forEach(([k,v])=>{const r=el('div',`<span>${k}</span><span class="track"><span class="fill" style="width:${calm?v/max*100:0}%"></span></span><em>${f(v)}</em>`,'bar');view.append(r);const q=r.querySelector('.fill');q.offsetWidth;q.style.width=v/max*100+'%'})};tabs.append(b)});
+c.append(tabs,view);$('#list').append(c);tabs.firstChild.click()});
+["All","Power BI","Excel"].forEach((n,i)=>{const b=el('button',n,i?'':'on');b.onclick=()=>{all('#filter button').forEach(o=>o.classList.toggle('on',o===b));all('.project').forEach(c=>c.hidden=n!=="All"&&c.dataset.tool!==n)};$('#filter').append(b)});
+$('#zoom').onclick=()=>$('#zoom').close();
+[["Power BI","Interactive dashboards, data modeling, DAX, KPI reporting"],["Excel","Pivot tables, advanced formulas, dashboards"],["SQL","Querying, filtering, aggregation"],["Python","Data analysis and processing"],["Power Query","Cleaning and transforming data"],["Power Pivot","Relationships, measures, analytical models"]].forEach(([n,d])=>{const b=el('button',`<strong>${n}</strong><small>${d}</small>`,'skill');b.onclick=()=>b.classList.toggle('on');$('#sk').append(b)});
+const S=[["Question","Understand the business question before touching the data."],["Collect","Collect and inspect the data."],["Clean","Fix errors, duplicates and missing values."],["Transform","Shape the data with Power Query."],["Model","Build relationships and measures."],["Analyze","Find trends, gaps and outliers."],["Dashboard","Build clear interactive visuals."],["Insights","Extract what matters for the business."],["Communicate","Explain the findings and what to do next."]];
+S.forEach(([n,d],i)=>{const b=el('button',`${i+1}. ${n}`);b.onclick=()=>{all('#steps button').forEach(o=>o.classList.toggle('on',o===b));$('#st').textContent=n;$('#sd').textContent=d};$('#steps').append(b);if(!i)b.click()});
+$('#copy').onclick=e=>{const b=e.target,sel=()=>{getSelection().selectAllChildren($('#mail'));b.textContent='Selected, copy it'};try{navigator.clipboard.writeText($('#mail').textContent).then(()=>b.textContent='Copied',sel)}catch{sel()}};
+const links=all('nav a');addEventListener('scroll',()=>{let cur='home';links.forEach(a=>{const id=a.hash.slice(1);if($('#'+id).getBoundingClientRect().top<160)cur=id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))},{passive:true});links[0].classList.add('on');
+const prog=$('#prog');addEventListener('scroll',()=>{prog.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:.2,transform:'translateY(40px) scale(.97)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});io.unobserve(e.target)}}),{threshold:.08});all('section h2,section .box,.skill').forEach(e=>io.observe(e))}
+all('.project').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');if(!calm&&e.pointerType==='mouse')c.style.transform=`perspective(1000px) rotateY(${a*4}deg) rotateX(${-b*4}deg)`};c.onpointerleave=()=>{c.style.transform='';c.style.setProperty('--mx','-999px')}});
+</script>
+
+</body>
+</html>
