@@ -83,6 +83,15 @@ h1 span{background-size:200% 100%;animation:shine 4s linear infinite alternate}
 .donut circle{cursor:pointer;transition:stroke-width .25s}
 .line{display:block;width:100%;height:auto;touch-action:pan-y}
 .read{text-align:center;font:600 14px var(--mono);min-height:1.7em;color:var(--c)}
+.tag{display:inline-block;font:600 12px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 10px}
+summary{cursor:pointer;color:var(--b);font-weight:700;padding:8px 0}
+.portrait{display:block;width:100%;max-width:420px;aspect-ratio:2/3;object-fit:cover;border-radius:22px;border:2px solid var(--line);margin:0 auto 20px}
+.portrait{width:100%;max-width:none;aspect-ratio:auto;height:calc(100vh - 90px);min-height:420px;object-position:center top;margin:0}
+.hero{gap:20px;padding-top:16px}
+@media (min-width:760px){.hero{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;min-height:calc(100vh - 70px);column-gap:32px}
+.hero .intro{grid-column:2;grid-row:1;align-self:center}.hero>.box{grid-column:2;grid-row:2}
+.hero .portrait{grid-column:1;grid-row:1/3;height:0;min-height:100%;position:static}
+.hero h1{font-size:3.6rem;margin:0}.hero canvas{height:clamp(140px,calc(100vh - 490px),280px);object-fit:contain}.hero .chips{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){h1 span,#type::after{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -90,31 +99,40 @@ h1 span{background-size:200% 100%;animation:shine 4s linear infinite alternate}
 <body>
 <canvas id="bg" aria-hidden="true"></canvas><div id="prog"></div>
 <div class="wrap">
-<nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#console">Ask my data</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#process">Workflow</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#capabilities">Capabilities</a><a href="#roadmap">Roadmap</a><a href="#console">Ask my data</a><a href="#contact">Contact</a></nav>
 <header class="hero" id="home">
-<div><div class="me"><img src="photo.jpg" alt="Bilal Mousa"><div><strong>Data Analyst</strong><br><span class="mute">Egypt · DEPI trainee</span></div></div>
+<img class="portrait" src="photo.jpg" alt="Bilal Mousa">
+
+<div class="intro">
 <h1>Bilal <span>Mousa</span></h1>
+<p><strong>Data Analyst</strong> <span class="mute">· Egypt · DEPI graduate</span></p>
 <div id="type">Data Analyst</div>
-<p>I turn raw data into business insights with Power BI, Excel and SQL.</p>
-<div class="row"><button class="on" data-go="projects">See my projects</button><button data-go="contact">Hire me</button></div></div>
+<p>Transforming raw data into actionable business insights through Power BI, Excel and SQL analysis.</p>
+<div class="row" style="margin-bottom:14px"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Python</span></div>
+
+<div class="row"><button class="on" data-go="about">About me</button><button data-go="projects">See my projects</button></div></div>
 <div class="box"><canvas id="viz" aria-label="Animated dots forming a name and charts"></canvas>
 <div class="row chips" id="shapes"></div></div>
 </header>
-<div class="kpis">
-<div class="box"><b data-n="5">5</b><span class="mute">dashboard projects</span></div>
-<div class="box"><b data-n="499999">499,999</b><span class="mute">transactions analyzed in one project</span></div>
-<div class="box"><b data-n="6">6</b><span class="mute">tools in my stack</span></div>
-</div>
+<section id="about"><h2>About me</h2><div class="grid"><div class="box"><h3>Career direction</h3><p class="mute">Building a career as a Data Analyst with a passion for solving real business problems through data-driven insights.</p></div><div class="box"><h3>DEPI graduate</h3><p class="mute">Graduate of the Digital Egypt Pioneers Initiative (DEPI) in Data Analytics.</p></div><div class="box"><h3>Analytics pipeline</h3><p class="mute">I work across the complete analytics lifecycle: Raw Data → Cleaning → Transformation → Modeling → Analysis → Visualization → Business Insights.</p></div><div class="box"><h3>Core values</h3><p class="mute">Consistency, hard work, discipline, persistence and continuous learning.</p></div><div class="box"><h3>What sets me apart</h3><p class="mute">Detail-oriented Data Analyst with a strong foundation in SQL, Power BI and Excel, developed through DEPI. I transform complex datasets into clear, actionable visual insights and data stories that help businesses make smarter decisions.</p></div></div></section>
+<section id="skills"><h2>Technical skills</h2><div class="grid" id="sk"></div></section>
+<section id="process"><h2>My data analytics workflow</h2><p class="mute">A systematic approach to transforming raw data into actionable insights.</p><div class="steps" id="steps"></div><div class="box"><h3 id="st"></h3><p id="sd" class="mute"></p></div></section>
+<section id="experience"><h2>Experience</h2><div class="box"><h3>Data Analyst Graduate</h3><p><strong>DEPI · Digital Egypt Pioneers Initiative</strong></p>
+<p class="mute">Completed the DEPI Data Analytics program.</p>
+<ul><li>Intensive training in data analysis and business intelligence</li><li>Hands-on projects with real-world datasets</li><li>Demonstrated practical skills through portfolio projects</li><li>Focus on Power BI, Excel, SQL and analytical methodologies</li></ul>
+<p class="mute">Built a strong foundation in data analytics to launch a successful career in business intelligence and data-driven decision making.</p></div></section>
+<section id="services"><h2>Freelance services</h2><p class="mute">Data Analysis and Business Intelligence. Available for freelance projects.</p><div class="grid"><div class="box"><h3>Excel analysis</h3><p class="mute">Data analysis, pivot tables, advanced formulas, dashboards, reporting</p></div><div class="box"><h3>Power BI dashboards</h3><p class="mute">Interactive dashboards, data modeling, DAX measures, KPI reporting, visual analytics</p></div><div class="box"><h3>Data preparation</h3><p class="mute">Data cleaning, transformation, Power Query, data modeling, analytical preparation</p></div><div class="box"><h3>Business reporting</h3><p class="mute">Sales analysis, revenue analysis, KPI reporting, performance dashboards, insights</p></div></div></section>
 <section id="projects"><h2>Projects</h2><p class="mute">Tap a screenshot to zoom, or pick a button to explore its figures as a live chart.</p>
 <div class="row" id="filter" style="margin-bottom:16px"></div><div id="list"></div></section>
+<section id="capabilities"><h2>Data analytics capabilities</h2><div class="grid"><div class="box"><h3>Data preparation</h3><p class="mute">Cleaning, transforming and preparing raw data using Power Query, SQL and Python</p></div><div class="box"><h3>Data modeling</h3><p class="mute">Structured analytical models with dimensions, relationships and calendar tables in Power Pivot and Power BI</p></div><div class="box"><h3>Analysis and insights</h3><p class="mute">Revenue, sales performance, target achievement, profitability, product and regional analysis</p></div><div class="box"><h3>Visualization</h3><p class="mute">KPI cards, charts, pivot reports, slicers and interactive dashboards in Power BI and Excel</p></div><div class="box"><h3>Business intelligence</h3><p class="mute">Turning complex datasets into actionable insights for strategic decisions</p></div></div></section>
+
+<section id="roadmap"><h2>Career roadmap</h2><p class="mute">My path forward</p><div class="grid"><div class="box"><h3>Current</h3><p class="mute">Building and demonstrating data analytics skills through real-world projects and portfolio development</p></div><div class="box"><h3>Next</h3><p class="mute">Gain professional Data Analyst experience in a business environment, working with real datasets and stakeholders</p></div><div class="box"><h3>Future</h3><p class="mute">Develop advanced analytical and business intelligence capabilities, mastering complex data scenarios</p></div><div class="box"><h3>Long term</h3><p class="mute">Build my own company focused on data analytics and business intelligence solutions</p></div></div></section>
 <section id="console"><h2>Ask my data</h2><div class="box"><div class="row" id="qs"></div><pre id="sql"></pre><div class="scroll"><table id="res"></table></div></div></section>
-<section id="skills"><h2>Skills</h2><p class="mute">Tap a tool to highlight it.</p><div class="grid" id="sk"></div></section>
-<section id="process"><h2>How I work</h2><div class="steps" id="steps"></div><div class="box"><h3 id="st"></h3><p id="sd" class="mute"></p></div></section>
-<section id="contact"><h2>Let's work together</h2><div class="box"><p>Open to Data Analyst roles and freelance work: Excel analysis, Power BI dashboards, data preparation and business reporting.</p>
+<section id="contact"><h2>Let's connect</h2><div class="box"><p>I'm interested in opportunities where I can use data analysis, business intelligence and visualization to solve real problems.</p>
 <p><strong id="mail">blalmwsy763@gmail.com</strong></p>
 <div class="row"><button id="copy">Copy email</button></div>
 <p style="margin-top:14px"><a href="https://www.linkedin.com/in/bilal-mousa-9a8502380" target="_blank">linkedin.com/in/bilal-mousa-9a8502380</a></p>
-<p><a href="https://github.com/blalmwsy763-creator" target="_blank">github.com/blalmwsy763-creator</a></p></div></section>
+<p><a href="https://github.com/blalmwsy763-creator" target="_blank">github.com/blalmwsy763-creator</a></p><p class="mute" style="margin-top:14px">I use data to understand problems, uncover insights and build clear analytical solutions.</p></div></section>
 </div>
 <dialog id="zoom"><img alt="Dashboard screenshot"></dialog>
 <script>
@@ -170,8 +188,6 @@ view.append(g,out,el('div','<span>2014</span><span>Axis starts at 86M</span><spa
 const M=v=>'$'+(v/1e6).toFixed(2)+'M',N=v=>v.toLocaleString('en-US'),P=v=>v+'%';
 const sup=["Diego Araujo","Diogo Carvalho","Sofia Ribeiro","Emily Rocha","Fernando Silva"],sp=["Two Brothers Mill","Saint Rose Food","Kappa Drinks","King Coffee","Sweets Wholesale"],z=(a,b)=>a.map((n,i)=>[n,b[i]]);
 const projects=[
-{t:"E-Commerce Performance Analysis",tool:"Power BI",d:"A three page report on revenue, products, customers, marketing and user behavior: $8.37M revenue, 92,678 transactions, $90.36 average transaction.",s:["ecom1","ecom2","ecom3"],
-v:{"Revenue by category":[[["Electronics",3.45e6],["Home",2e6],["Fashion",1.3e6],["Sports",.97e6],["Beauty",.37e6],["Grocery",.29e6]],M],"Revenue by country":[[["US",2.95e6],["IN",1.68e6],["UK",.84e6],["BR",.84e6],["CA",.82e6],["DE",.65e6],["AU",.59e6]],M]}},
 {t:"Sales Performance Dashboard",tool:"Power BI",d:"Revenue, orders, targets and achievement by product, channel and salesperson.",s:["sales","ranking"],
 v:{"Revenue by supervisor":[z(sup,[6315114,6098516,3113650,1560528,821425]),M],"Orders by supervisor":[z(sup,[15471,18267,12025,4368,2429]),N],"Channel share":[[["Retail",48.56],["Distributor",34.05],["Online",17.39]],P]}},
 {t:"Revenue and Profitability Analysis",tool:"Power BI",d:"Revenue and gross margin across teams, categories and suppliers, with monthly trends.",s:["margin"],
@@ -180,12 +196,17 @@ v:{"Revenue":[z(sp,[5124316,2344964,878548,857316,476384]),M],"Gross margin":[z(
 v:{"Quarterly revenue (approx.)":[[89,90,93,92,90,90,92,93,91,90,91,92].map((v,i)=>[`Q${i%4+1} ${2014+(i>>2)}`,v]),v=>v+'M']}},
 {t:"Q1 2019 Sales Report",tool:"Power BI",d:"Sales, gross income and cost across branches, cities, product lines and gender: 322.97K total sales and 15.38K gross income.",s:["q1"],
 v:{"Sales by product line":[[["Food and beverages",56.14],["Sports and travel",55.12],["Electronic accessories",54.34],["Fashion accessories",54.31],["Home and lifestyle",53.86],["Health and beauty",49.19]],v=>v+'K']}}];
+projects.splice(3,0,{t:"E-Commerce Performance Analysis",tool:"Power BI",d:"A three page report on revenue, products, customers, marketing and user behavior: $8.37M revenue, 92,678 transactions, $90.36 average transaction.",s:["ecom1","ecom2","ecom3"],
+v:{"Revenue by category":[[["Electronics",3.45e6],["Home",2e6],["Fashion",1.3e6],["Sports",.97e6],["Beauty",.37e6],["Grocery",.29e6]],M],"Revenue by country":[[["US",2.95e6],["IN",1.68e6],["UK",.84e6],["BR",.84e6],["CA",.82e6],["DE",.65e6],["AU",.59e6]],M]}});
+const info={"Sales Performance Dashboard":{"Key features":"KPI cards, gauge, bar, donut and combo charts, matrix analysis, interactive slicers","What was analyzed":"Revenue, orders, target, achievement %, salespeople, managers and supervisors, products, sales channels, time","Skills shown":"Power BI, data modeling, DAX, KPI design, interactive reporting, sales analysis"},
+"Revenue and Profitability Analysis":{"Key measures":"Revenue, gross margin, gross margin %, best month","Dimensions":"Sales teams, product categories and groups, suppliers, monthly trends","Dashboard features":"KPI cards, area and bar charts, pivot tables, slicers","Skills shown":"Power BI, data modeling, measures, revenue and margin analysis, business reporting"},
+"Large-Scale Sales Transaction Analysis":{"Analysis scope":"Sales performance, regions, products, sales reps, order types","Workbook structure":"fTransaction (raw data), Report, Dashboard, Dashboard (2)","Skills shown":"Excel, pivot tables, reporting, dashboarding, 500K+ rows"}};
 projects.forEach(p=>{const c=el('article','','box project');c.dataset.tool=p.tool;c.innerHTML=`<span class="between">${p.tool}</span><h3>${p.t}</h3><p class="mute">${p.d}</p>`;
 const tabs=el('div','','row'),view=el('div');const names=["Screenshot",...Object.keys(p.v)];
 names.forEach((n,i)=>{const b=el('button',n);b.onclick=()=>{[...tabs.children].forEach(o=>o.classList.toggle('on',o===b));view.innerHTML='';
 if(n==="Screenshot"){p.s.forEach(s=>{const m=el('img','','shot');m.src=`${s}.jpg`;m.alt=p.t;m.onclick=()=>{$('#zoom img').src=m.src;$('#zoom').showModal()};view.append(m)});return}
 const[data,f]=p.v[n],max=Math.max(...data.map(d=>d[1]));if(n==="Channel share")return donut(view,data);if(n.startsWith("Quarterly"))return line(view,data);data.forEach(([k,v])=>{const r=el('div',`<span>${k}</span><span class="track"><span class="fill" style="width:${calm?v/max*100:0}%"></span></span><em>${f(v)}</em>`,'bar');view.append(r);const q=r.querySelector('.fill');q.offsetWidth;q.style.width=v/max*100+'%'})};tabs.append(b)});
-c.append(tabs,view);$('#list').append(c);tabs.firstChild.click()});
+c.append(tabs,view);if(info[p.t])c.append(el('details','<summary>Project details</summary>'+Object.entries(info[p.t]).map(([h,d])=>`<p><strong>${h}:</strong> <span class="mute">${d}</span></p>`).join('')));$('#list').append(c);tabs.firstChild.click()});
 ["All","Power BI","Excel"].forEach((n,i)=>{const b=el('button',n,i?'':'on');b.onclick=()=>{all('#filter button').forEach(o=>o.classList.toggle('on',o===b));all('.project').forEach(c=>c.hidden=n!=="All"&&c.dataset.tool!==n)};$('#filter').append(b)});
 $('#zoom').onclick=()=>$('#zoom').close();
 [["Power BI","Interactive dashboards, data modeling, DAX, KPI reporting"],["Excel","Pivot tables, advanced formulas, dashboards"],["SQL","Querying, filtering, aggregation"],["Python","Data analysis and processing"],["Power Query","Cleaning and transforming data"],["Power Pivot","Relationships, measures, analytical models"]].forEach(([n,d])=>{const b=el('button',`<strong>${n}</strong><small>${d}</small>`,'skill');b.onclick=()=>b.classList.toggle('on');$('#sk').append(b)});
